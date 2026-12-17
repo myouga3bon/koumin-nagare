@@ -404,9 +404,9 @@ body.mapmode #links{display:none}
 .fh .qzs{margin-left:8px;font:700 13px "Zen Maru Gothic",sans-serif;color:#fff;background:#ff6a2b;border:2px solid #5e4329;border-radius:999px;padding:2px 12px;cursor:pointer;vertical-align:middle;box-shadow:0 2px 0 #5e4329}
 .fh .qzs:active{transform:translateY(2px);box-shadow:none}
 .fl.qzbox{box-shadow:0 0 0 3px #ff6a2b,0 3px 0 #5e4329}
-button.w.k.qzon{outline-style:solid!important;outline-width:3px!important;outline-color:#ff5a1f;outline-offset:2px;border-radius:6px;animation:qzp .6s steps(1,end) infinite}
+button.w.k.qzon{outline-style:solid!important;outline-width:3px!important;outline-color:#e8341c;outline-offset:2px;border-radius:6px;animation:qzp .6s steps(1,end) infinite}
 button.w.k.qzok{outline:3px solid #2ec46b!important;outline-offset:2px;border-radius:6px;background:rgba(46,196,107,.15)}
-@keyframes qzp{0%{outline-color:#ff5a1f;background:rgba(255,190,60,.55)}50%{outline-color:transparent;background:rgba(255,236,90,.12)}}
+@keyframes qzp{0%{outline-color:#e8341c;background:rgba(255,190,60,.55)}50%{outline-color:transparent;background:rgba(255,236,90,.12)}}
 .qzc{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(560px,calc(100vw - 20px));z-index:60;background:#fff;border:2.5px solid #5e4329;border-radius:16px;box-shadow:0 4px 0 #5e4329;padding:10px 14px 12px;color:#5e4329;font-family:"BIZ UDPGothic",sans-serif}
 .qzc[hidden]{display:none}
 .qzt{font:700 13px "Zen Maru Gothic",sans-serif;color:#ff6a2b;margin-right:80px}
@@ -1754,7 +1754,7 @@ function play(k,txt,cb){const me=run;if(aud){aud.onended=null;aud.pause()}
  a.play().catch(a.onerror)}
 function clean(){document.querySelectorAll('.qzon').forEach(x=>x.classList.remove('qzon'));document.querySelectorAll('.qzbox').forEach(x=>x.classList.remove('qzbox'))}
 function stop(){run++;clearTimeout(tm);if(aud){aud.onended=null;aud.pause();aud=null}try{speechSynthesis.cancel()}catch(e){}st=null;window.QZACTIVE=false;card.hidden=true;clean();document.querySelectorAll('.qzs').forEach(b=>b.textContent='▶ スタート')}
-card.querySelector('.qzx').onclick=stop;
+card.querySelector('.qzx').onclick=stop;card.addEventListener('click',e=>{if(e.target.closest('.qzx,.qza'))return;if(st&&st.ph==='q')reveal()});
 function place(){if(card.hidden||!st)return;const f=flBox(st.c);if(!f)return;const r=f.getBoundingClientRect(),sr=f.closest('.ch').getBoundingClientRect(),av=r.left-sr.left-6;
  if(st.ph==='big'||innerWidth<760||av<300){card.classList.remove('side');card.style.left=card.style.top=card.style.width='';return}
  card.classList.add('side');const W=Math.min(560,av);card.style.width=W+'px';card.style.left=(r.left-4-W)+'px';
