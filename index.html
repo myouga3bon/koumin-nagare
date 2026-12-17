@@ -1755,9 +1755,9 @@ function play(k,txt,cb){const me=run;if(aud){aud.onended=null;aud.pause()}
 function clean(){document.querySelectorAll('.qzon').forEach(x=>x.classList.remove('qzon'));document.querySelectorAll('.qzbox').forEach(x=>x.classList.remove('qzbox'))}
 function stop(){run++;clearTimeout(tm);if(aud){aud.onended=null;aud.pause();aud=null}try{speechSynthesis.cancel()}catch(e){}st=null;window.QZACTIVE=false;card.hidden=true;clean();document.querySelectorAll('.qzs').forEach(b=>b.textContent='▶ スタート')}
 card.querySelector('.qzx').onclick=stop;
-function place(){if(card.hidden||!st)return;const f=flBox(st.c);if(!f)return;const r=f.getBoundingClientRect(),sr=f.closest('.ch').getBoundingClientRect(),av=r.left-sr.left-16;
+function place(){if(card.hidden||!st)return;const f=flBox(st.c);if(!f)return;const r=f.getBoundingClientRect(),sr=f.closest('.ch').getBoundingClientRect(),av=r.left-sr.left-6;
  if(st.ph==='big'||innerWidth<760||av<300){card.classList.remove('side');card.style.left=card.style.top=card.style.width='';return}
- card.classList.add('side');const W=Math.min(560,av);card.style.width=W+'px';card.style.left=(r.left-16-W)+'px';
+ card.classList.add('side');const W=Math.min(560,av);card.style.width=W+'px';card.style.left=(r.left-4-W)+'px';
  const b=(st.ph==='q'||st.ph==='a')&&target(st.c,st.i)||f,br=b.getBoundingClientRect(),h=card.offsetHeight;
  let top=b===f?r.top+20:br.top+br.height/2-h/2;const zf=document.querySelector('.zf');const lim=zf&&!zf.hidden&&!zf.classList.contains('dock')?zf.getBoundingClientRect().top-10:innerHeight-10;top=Math.max(10,Math.min(lim-h,top));card.style.top=top+'px'}window.QZPLACE=place;
 let pr=0;const rp=()=>{if(!pr)pr=requestAnimationFrame(()=>{pr=0;place()})};addEventListener('scroll',rp,{passive:true});addEventListener('resize',rp);
