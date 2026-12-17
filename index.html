@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>公民 単元別の流れ</title>
+<title>公民ストリーム</title>
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
@@ -438,7 +438,7 @@ button.w.k.qzok{outline:3px solid #2ec46b!important;outline-offset:2px;border-ra
   </ul>
  </div>
  <section class="hero">
-  <div class="eyebrow ebx"><span>中学公民　単元別の流れ</span><a class="sib chi" href="https://myouga3bon.github.io/chiri-nagare/">地理の流れ</a><a class="sib rek" href="https://myouga3bon.github.io/rekishi-nagare/">歴史の流れ</a><a class="sib rik" href="https://myouga3bon.github.io/rika-nagare/">理科の流れ</a></div>
+  <div class="eyebrow ebx"><span>公民ストリーム</span><a class="sib chi" href="https://myouga3bon.github.io/chiri-nagare/">地理ストリーム</a><a class="sib rek" href="https://myouga3bon.github.io/rekishi-nagare/">歴史ストリーム</a><a class="sib rik" href="https://myouga3bon.github.io/rika-nagare/">理科ストリーム</a></div>
   <nav class="nav scroll" id="nav" aria-label="単元をえらぶ"></nav>
   <div class="ttl"><h1><span class="pill" id="pill"></span>の流れ</h1><span class="mpt" id="mpt"></span></div>
   <p id="lead"></p>
@@ -1510,7 +1510,7 @@ const drawLinks=()=>{const de=document.documentElement;links.setAttribute('width
   return `<path d="M${x1} ${y1} C${x1} ${(y1+y2)/2} ${x2} ${(y1+y2)/2+30} ${x2} ${y2}" fill="none" stroke="${AC[k]}" stroke-width="2.5" marker-end="url(#ah${k})"/>`}).join('');
  lk.innerHTML=mk+`<g opacity=".75">${ps}</g>`};
 const render=e=>{E=e;window.E=e;G=e.G;close();
- document.title=e.name+'の流れ';
+ document.title=e.name+'｜公民ストリーム';
  nav.querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',a.dataset.id===e.id?'page':'false'));
  $('#pill').textContent=e.name;$('#mpt').textContent='マスプリ：'+e.mp;$('#lead').textContent=e.lead+(e.big?'上の大ストーリーで全体をつかみ、':'上のあらすじで全体をつかみ、')+'下で「ストーリー」と「流れ」を見くらべよう。';
  // timeline
