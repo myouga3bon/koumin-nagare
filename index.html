@@ -404,9 +404,9 @@ body.mapmode #links{display:none}
 .fh .qzs{margin-left:8px;font:700 13px "Zen Maru Gothic",sans-serif;color:#fff;background:#ff6a2b;border:2px solid #5e4329;border-radius:999px;padding:2px 12px;cursor:pointer;vertical-align:middle;box-shadow:0 2px 0 #5e4329}
 .fh .qzs:active{transform:translateY(2px);box-shadow:none}
 .fl.qzbox{box-shadow:0 0 0 3px #ff6a2b,0 3px 0 #5e4329}
-button.w.k.qzon{outline:3px solid #ff5a1f!important;outline-offset:2px;border-radius:6px;animation:qzp .7s ease-in-out infinite alternate}
+button.w.k.qzon{outline-style:solid!important;outline-width:3px!important;outline-color:#ff5a1f;outline-offset:2px;border-radius:6px;animation:qzp .6s steps(1,end) infinite}
 button.w.k.qzok{outline:3px solid #2ec46b!important;outline-offset:2px;border-radius:6px;background:rgba(46,196,107,.15)}
-@keyframes qzp{from{background:rgba(255,236,90,.15)}to{background:rgba(255,190,60,.6)}}
+@keyframes qzp{0%{outline-color:#ff5a1f;background:rgba(255,190,60,.55)}50%{outline-color:transparent;background:rgba(255,236,90,.12)}}
 .qzc{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(560px,calc(100vw - 20px));z-index:60;background:#fff;border:2.5px solid #5e4329;border-radius:16px;box-shadow:0 4px 0 #5e4329;padding:10px 14px 12px;color:#5e4329;font-family:"BIZ UDPGothic",sans-serif}
 .qzc[hidden]{display:none}
 .qzt{font:700 13px "Zen Maru Gothic",sans-serif;color:#ff6a2b;margin-right:80px}
@@ -1772,7 +1772,7 @@ function start(c){stop();cur();const me=run;st={c,i:0,ph:'start'};window.QZACTIV
 function ask(){const me=run,{c,i}=st;const q=QZ.Q[c][i];st.ph='q';clean();flBox(c).classList.add('qzbox');
  const b=target(c,i);if(b){b.classList.add('qzon');b.scrollIntoView({behavior:'smooth',block:'nearest'})}
  T.textContent='流れクイズ '+(c+1)+'　Q'+(i+1)+' / '+QZ.Q[c].length;M.textContent=q[1];
- B.innerHTML='<button type="button" class="qza">タッチでこたえ</button>';B.firstChild.onclick=reveal;
+ B.innerHTML='';
  place();play('q'+c+'_'+i,q[1])}
 function reveal(){if(!st||st.ph!=='q')return;const me=run,{c,i}=st;const w=QZ.Q[c][i][0];st.ph='a';
  const b=target(c,i);if(b){b.classList.add('open');b.classList.remove('qzon');b.classList.add('qzok')}
