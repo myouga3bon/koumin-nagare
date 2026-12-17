@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#7fbfe9">
-<meta name="claude:search" content="中学公民を単元ごとに、上のあらすじ、左のストーリー、右の流れ図で理解する学習サイト。公民マスタープリント㉓〜㉚に対応。赤字の語句は水色の空欄で、押すと答えが出る。緑の線のことばをタッチすると読みと意味が出る。">
+<meta name="claude:search" content="中学公民を単元ごとに、上のあらすじ、左のストリーム、右の流れ図で理解する学習サイト。公民マスタープリント㉓〜㉚に対応。赤字の語句は水色の空欄で、押すと答えが出る。緑の線のことばをタッチすると読みと意味が出る。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -312,7 +312,7 @@ body.trial{padding-left:max(12px,env(safe-area-inset-left,0px))!important}
 .st p .pg .pc{display:block;font-size:10px;line-height:1.3;color:#5e4329;margin-top:2px;font-weight:700}
 .st p:has(.pg){display:flow-root}
 @media (max-width:600px){.st p .pg{width:68px}.st p .pg svg{width:56px;height:56px}.st p .pg .pc{font-size:9px}}
-/* ストーリー下のイラスト（il、現代社会で試し中） */
+/* ストリーム下のイラスト（il、現代社会で試し中） */
 .ch{position:relative}
 .ilx{position:absolute;display:flex;gap:20px;pointer-events:none}
 .ilx .ilc{width:var(--w);text-align:center}
@@ -402,8 +402,10 @@ body.mapmode #links{display:none}
 .ilx.figs figure.foc .fw svg{border-color:#ff5a1f}
 .tatoe{font-size:.86em;color:#7a6650}
 
-/* ストーリーとストーリーの間の仕切り線（「ストーリー／流れ」の下の線と同じ） */
+/* ストリームとストリームの間の仕切り線（「ストリーム／流れ」の下の線と同じ） */
 .chs>.ch+.ch{border-top:2px solid var(--line);padding-top:22px}
+/* 写真・図のサムネは70%（拡大はタッチ・読み上げで） */
+.figs figure{flex:1 1 126px;max-width:224px}
 .fh .qzs{margin-left:8px;font:700 13px "Zen Maru Gothic",sans-serif;color:#fff;background:#ff6a2b;border:2px solid #5e4329;border-radius:999px;padding:2px 12px;cursor:pointer;vertical-align:middle;box-shadow:0 2px 0 #5e4329}
 .fh .qzs:active{transform:translateY(2px);box-shadow:none}
 .fl.qzbox{box-shadow:0 0 0 3px #ff6a2b,0 3px 0 #5e4329}
@@ -436,7 +438,7 @@ button.w.k.qzok{outline:3px solid #2ec46b!important;outline-offset:2px;border-ra
    <li>空欄を押すと、答え（ふりがな付き）が出ます。<br>もう一度押すと、意味が出ます。</li>
    <li>流れの空欄の右の<span class="q">?</span>を押すと、ヒントが出ます。</li>
    <li>流れの右下の「こたえ」で、その章の答えが全部出ます。<br>「消す」で空欄にもどります。</li>
-   <li>ストーリーの右の緑のスピーカーで、読み上げが始まります。右上のスピーカーで速さを変えられます。</li>
+   <li>ストリームの右の緑のスピーカーで、読み上げが始まります。右上のスピーカーで速さを変えられます。</li>
      <li>左上の「全体マップ」で、公民ぜんぶのキーワードが見られます。イラストを押すと、その場所へとびます。</li>
    <li>「答えを全部見せる」で、全部の答えが出ます。</li>
   </ul>
@@ -456,11 +458,11 @@ button.w.k.qzok{outline:3px solid #2ec46b!important;outline-offset:2px;border-ra
   <ol class="beats" id="beats"></ol>
  </section>
  <div class="ctl">
-  <div class="in"><span class="l">ストーリー</span><span class="r"><span class="rl">流れ</span><button class="tg" id="hideBtn" aria-pressed="true">答えを全部見せる</button></span></div>
+  <div class="in"><span class="l">ストリーム</span><span class="r"><span class="rl">流れ</span><button class="tg" id="hideBtn" aria-pressed="true">答えを全部見せる</button></span></div>
  </div>
  <main class="chs" id="chs"></main>
  <nav class="pn" id="pn" aria-label="前後の単元"></nav>
- <footer>緑の線のことばをタッチすると、読みと意味が出ます。水色の空欄はマスプリの語句で、章ごとに番号が付いています。空欄を押すと答え（ふりがな付き）が出て、もう一度押すと意味が出ます。各ストーリーの「見る」でその章の答えが全部出て、「クリア」で空欄にもどります。「答えを全部見せる」で全部の答えが出ます。</footer>
+ <footer>緑の線のことばをタッチすると、読みと意味が出ます。水色の空欄はマスプリの語句で、章ごとに番号が付いています。空欄を押すと答え（ふりがな付き）が出て、もう一度押すと意味が出ます。各ストリームの「見る」でその章の答えが全部出て、「クリア」で空欄にもどります。「答えを全部見せる」で全部の答えが出ます。</footer>
 </div>
 <svg id="links" aria-hidden="true" style="position:absolute;left:0;top:0;pointer-events:none;z-index:4;overflow:visible"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d6453d"/></marker></defs><g id="lk"></g></svg>
 
@@ -1516,7 +1518,7 @@ const drawLinks=()=>{const de=document.documentElement;links.setAttribute('width
 const render=e=>{E=e;window.E=e;G=e.G;close();
  document.title=e.name+'｜公民ストリーム';
  nav.querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',a.dataset.id===e.id?'page':'false'));
- $('#pill').textContent=e.name;$('#mpt').textContent='マスプリ：'+e.mp;$('#lead').textContent=e.lead+(e.big?'上の大ストーリーで全体をつかみ、':'上のあらすじで全体をつかみ、')+'下で「ストーリー」と「流れ」を見くらべよう。';
+ $('#pill').textContent=e.name;$('#mpt').textContent='マスプリ：'+e.mp;$('#lead').textContent=e.lead+(e.big?'上の大ストリームで全体をつかみ、':'上のあらすじで全体をつかみ、')+'下で「ストリーム」と「流れ」を見くらべよう。';
  // timeline
  const ev=e.ev,n=ev.length,nums=ev.every(x=>typeof x[0]==='number');
  const t0=nums?Math.min(...ev.map(x=>x[0])):0,t1=nums?Math.max(...ev.map(x=>x[0])):0;
@@ -1524,11 +1526,11 @@ const render=e=>{E=e;window.E=e;G=e.G;close();
  {const bs=e.beats,nb=bs.length;tl.className='tl route';
  tl.innerHTML=`<p class="rh"><b>${esc(e.name)}</b>6つの駅で、全体をつかもう</p><div class="rl"></div>`+bs.map((b,i)=>{const v=ev.find(x=>x[0]==b[4]);const name=v?v[1]:b[1];
   return `<button class="sta" style="left:${nb<2?50:i/(nb-1)*84+8}%;--c:var(--${COLS[i%6]})" data-y="${esc(b[4]??'')}" data-to="c${b[3]}" aria-label="${i+1}駅 ${esc(name)}"><span class="dot"><span class="n">${i+1}</span>${ico((e.ic||[])[i])}</span><span class="k">${esc(name)}</span><small>${esc(b[1])}</small></button>`}).join('')}
- $('#catch').textContent='';document.body.classList.toggle('trial',!!e.big);const bg=$('#big');bg.hidden=!e.big;$('.card.sum').classList.toggle('bm',!!e.big);$('#sum-h').hidden=!!e.big;if(e.big){$('#big-h').innerHTML=`大ストーリー<span class="cq">『${esc(e.catch)}』</span>`;$('#sum-h').innerHTML=''}else $('#sum-h').innerHTML=`あらすじ<span class="cq">『${esc(e.catch)}』</span>`;
- $('#beats').innerHTML=e.beats.map((b,i)=>`<li style="--i:${i};--c:var(--${COLS[i%6]})" data-to="c${b[3]}" tabindex="0" role="link" aria-label="ストーリー${b[3]}へ"${b[4]!=null?` data-y="${esc(b[4])}"`:''}><span class="n">${i+1}</span>${b[0]?`<span class=yy>${esc(b[0])}</span>`:''}<strong>${esc(b[1])}</strong><span class="tx">${RB(b[2])}</span></li>`).join('');
+ $('#catch').textContent='';document.body.classList.toggle('trial',!!e.big);const bg=$('#big');bg.hidden=!e.big;$('.card.sum').classList.toggle('bm',!!e.big);$('#sum-h').hidden=!!e.big;if(e.big){$('#big-h').innerHTML=`大ストリーム<span class="cq">『${esc(e.catch)}』</span>`;$('#sum-h').innerHTML=''}else $('#sum-h').innerHTML=`あらすじ<span class="cq">『${esc(e.catch)}』</span>`;
+ $('#beats').innerHTML=e.beats.map((b,i)=>`<li style="--i:${i};--c:var(--${COLS[i%6]})" data-to="c${b[3]}" tabindex="0" role="link" aria-label="ストリーム${b[3]}へ"${b[4]!=null?` data-y="${esc(b[4])}"`:''}><span class="n">${i+1}</span>${b[0]?`<span class=yy>${esc(b[0])}</span>`:''}<strong>${esc(b[1])}</strong><span class="tx">${RB(b[2])}</span></li>`).join('');
  const flow=f=>'<ol>'+f.map((x,i)=>typeof x==='string'?`<div class="ar" aria-hidden="true">${esc(x)}</div>`:`<li class="${i===f.length-1&&f===e.ch[e.ch.length-1].fl?'end':''}">${x[0]?`<span class="y">${esc(x[0])}</span>`:''}${R(x[1])}</li>`).join('')+'</ol>';
  m.innerHTML=e.ch.map((c,i)=>`<section class="ch" id="c${i+1}" style="--c:var(--${COLS[i%6]})">
- <div class="st"><div class="tags">${e.voice?`<button type="button" class="no play" aria-label="ストーリー ${i+1}を読み上げる"><span>ストーリー ${i+1}</span><i>${SPK}</i></button>`:`<span class="no">ストーリー ${i+1}</span>`}<span class="mp">マスプリ ${esc(c.mp||e.mpTag)}</span></div><h3>${esc(c.t)}<small>${esc(c.y||'')}</small></h3>${R(PG(c.st))}${c.fig?`<div class="figs">${c.fig.map(f=>`<figure><span class="fw"><img src="img/${esc(f[0])}.jpg" alt="${esc(f[1])}" loading="lazy">${HSP(f[0])}</span><figcaption>${esc(f[1])}</figcaption></figure>`).join('')}</div>`:''}<div class="cb"><button type="button" class="sb" data-a="show">見る</button><button type="button" class="sb" data-a="clear">クリア</button></div></div>
+ <div class="st"><div class="tags">${e.voice?`<button type="button" class="no play" aria-label="ストリーム ${i+1}を読み上げる"><span>ストリーム ${i+1}</span><i>${SPK}</i></button>`:`<span class="no">ストリーム ${i+1}</span>`}<span class="mp">マスプリ ${esc(c.mp||e.mpTag)}</span></div><h3>${esc(c.t)}<small>${esc(c.y||'')}</small></h3>${R(PG(c.st))}${c.fig?`<div class="figs">${c.fig.map(f=>`<figure><span class="fw"><img src="img/${esc(f[0])}.jpg" alt="${esc(f[1])}" loading="lazy">${HSP(f[0])}</span><figcaption>${esc(f[1])}</figcaption></figure>`).join('')}</div>`:''}<div class="cb"><button type="button" class="sb" data-a="show">見る</button><button type="button" class="sb" data-a="clear">クリア</button></div></div>
  <div class="fl" aria-label="流れ ${i+1}"><p class="fh">流れ ${i+1}</p>${flow(c.fl)}${e.ch[i+1]?`<div class="next">つぎへ ▶ <b>${esc(e.ch[i+1].t)}</b></div>`:''}<div class="cb fcb"><button type="button" class="sb" data-a="clear">消す</button><button type="button" class="sb" data-a="show">こたえ</button></div></div>
 </section>`).join('');
  m.querySelectorAll('.ch').forEach(c=>c.querySelectorAll('button.w.k').forEach((b,i)=>{b.querySelector('.bs').dataset.n=i+1;b.setAttribute('aria-label','空欄'+(i+1))}));
@@ -1538,7 +1540,7 @@ const render=e=>{E=e;window.E=e;G=e.G;close();
  
  setHide(getHide());
  eqB();requestAnimationFrame(drawLinks);setTimeout(drawLinks,400);setTimeout(ilPlace,120);document.fonts&&document.fonts.ready.then(ilPlace)};
-// ストーリー下の余白にイラスト（unit の il:[[[キー,説明],…],…]、配置は動かさない）
+// ストリーム下の余白にイラスト（unit の il:[[[キー,説明],…],…]、配置は動かさない）
 const ilPlace=()=>{document.querySelectorAll('.ilx').forEach(x=>x.remove());if(!E||!E.il||typeof ILLU==='undefined')return;
  E.il.forEach((arr,i)=>{if(!arr||!arr.length)return;const c=document.getElementById('c'+(i+1));if(!c)return;
   const s=c.querySelector('.st'),f=c.querySelector('.fl'),cr=c.getBoundingClientRect(),sr=s.getBoundingClientRect(),fr=f.getBoundingClientRect();
@@ -1665,6 +1667,11 @@ const route=()=>{const id=location.hash.slice(1);if(id==='map'){if(!E)render(ERA
 addEventListener('hashchange',route);route();
 }
 
+// 写真・図のサムネが流れボックスより下にはみ出さないよう、はみ出す章だけ小さくする（拡大はタッチ・読み上げで）
+(()=>{let t=0;const fit=()=>{t=0;document.querySelectorAll('.chs>.ch').forEach(c=>{const st=c.querySelector('.st'),f=c.querySelector('[aria-label^="流れ"]'),fs=[...c.querySelectorAll('.figs figure')];if(!st||!f||!fs.length)return;fs.forEach(x=>{x.style.maxWidth='';x.style.flexBasis=''});if(innerWidth<760)return;let w=224;while(st.offsetHeight>f.offsetHeight+4&&w>90){w-=14;fs.forEach(x=>{x.style.maxWidth=w+'px';x.style.flexBasis=Math.min(126,w)+'px'})}})};
+ const go=()=>{if(!t)t=setTimeout(fit,60)};window.FITFIGS=fit;addEventListener('resize',go);document.addEventListener('load',e=>{if(e.target.tagName==='IMG')go()},true);
+ const ch=document.getElementById('chs');if(ch)new MutationObserver(go).observe(ch,{childList:true});go()})();
+
 let RATE=0.9;try{const r=parseFloat(localStorage.getItem('nagare-rate2'));if([0.8,0.9,1,1.1].includes(r))RATE=r}catch(x){}
 {const b=document.getElementById('spdBtn'),mn=document.getElementById('spdM'),vv=document.getElementById('spdV');
  const show=()=>{vv.textContent=RATE.toFixed(1)+'倍';mn.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.r===RATE))};
@@ -1785,12 +1792,12 @@ function reveal(){if(!st||st.ph!=='q')return;const me=run,{c,i}=st;const w=QZ.Q[
   st.i++;if(st.i<QZ.Q[c].length)ask();else end()},2000)};if(cm){const d=document.createElement('div');d.className='qzk';d.textContent=cm;M.appendChild(d);place();play('k'+c+'_'+i,cm,go)}else go()})}
 function end(){const me=run,{c}=st;st.ph='end';clean();const last=c===QZ.Q.length-1;
  T.textContent='流れクイズ '+(c+1)+'　おしまい';
- M.textContent=QZ.CH[c]+'のストーリーは、これでおしまい。'+(last?'':'つぎにすすんでね。');
+ M.textContent=QZ.CH[c]+'のストリームは、これでおしまい。'+(last?'':'つぎにすすんでね。');
  B.innerHTML=last?'':'<button type="button" class="qza">つぎの流れクイズ ▶</button>';
  if(!last)B.firstChild.onclick=()=>start(c+1);
  place();play('e'+c,M.textContent,()=>{if(run!==me||!last)return;
   const bg=$('#big');if(bg){bg.classList.add('qzbig');bg.scrollIntoView({behavior:'smooth',block:'center'})}
-  st.ph='big';T.textContent='さいごに、大ストーリー';place();M.textContent='『'+QZ.CATCH+'』';
+  st.ph='big';T.textContent='さいごに、大ストリーム';place();M.textContent='『'+QZ.CATCH+'』';
   play('big','',()=>{if(run!==me)return;T.textContent='流れクイズ ぜんぶおわり';M.innerHTML='<b class="qzw">よくがんばったね！おつかれさま！</b>';
    play('fin','よくがんばったね！おつかれさま！',()=>{bg&&setTimeout(()=>bg.classList.remove('qzbig'),3000)})})})}
 function inject(){if(!cur())return;document.querySelectorAll('.fl[aria-label^="流れ"]').forEach(f=>{if(f.querySelector('.qzs'))return;
