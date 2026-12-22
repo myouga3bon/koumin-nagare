@@ -1864,19 +1864,19 @@ inject();const chs=$('#chs');if(chs)new MutationObserver(()=>{stop();inject()}).
    上向きの矢印を左右に動かすとまとめボックスが動き、矢印は今いる駅の色になる。見えている箱の駅は、図の上で薄いピンクの囲みが点滅する。4教科共通（みや 2026-12-22 案4）。 */
 (function(){
 if(window.__STBAR)return;window.__STBAR=1;
-var AW=22;
+var AW=26;
 var css='.card.tlw{position:relative}'
-+'.stbar{display:none;position:relative;margin:-8px 6px 2px;height:24px;user-select:none;-webkit-user-select:none;touch-action:none;cursor:pointer}'
++'.stbar{display:none;position:relative;margin:-8px 6px 2px;height:28px;user-select:none;-webkit-user-select:none;touch-action:none;cursor:pointer}'
 +'.stbar.on{display:block}'
-+'.stbar .ln{position:absolute;left:0;right:0;top:17px;height:2px;border-radius:1px;background:rgba(94,67,41,.35)}'
-+'.stbar .ar{position:absolute;top:0;left:0;width:'+AW+'px;height:22px;z-index:2;transition:transform .1s}'
++'.stbar .ln{position:absolute;left:0;right:0;top:21px;height:2px;border-radius:1px;background:rgba(94,67,41,.35)}'
++'.stbar .ar{position:absolute;top:0;left:0;width:'+AW+'px;height:26px;z-index:2;transition:transform .1s}'
 +'.stbar.drag .ar{transform:scale(1.12)}'
-+'.stbar .dt{position:absolute;top:14px;width:8px;height:8px;margin-left:-4px;border-radius:50%;border:1.2px solid #5e4329;box-sizing:border-box;background:#fff}'
++'.stbar .dt{position:absolute;top:18px;width:8px;height:8px;margin-left:-4px;border-radius:50%;border:1.2px solid #5e4329;box-sizing:border-box;background:#fff}'
 +'.stpk{position:absolute;pointer-events:none;border:1.25px solid #f6a5b8;background:rgba(246,165,184,.16);border-radius:12px;box-sizing:border-box;z-index:3;animation:stpk 1.2s ease-in-out infinite}'
-+'.stbar .fk{position:absolute;top:6px;z-index:2;padding:1px 4px;border:1px solid #5e4329;border-radius:6px;background:#fffaf0;color:#5e4329;font:700 5px/1.2 var(--display,"Zen Maru Gothic",sans-serif);white-space:nowrap;pointer-events:none}'+'.stbar .fk::before{content:"";position:absolute;top:50%;margin-top:-3px;border:3px solid transparent}'+'.stbar .fk.r::before{left:-6px;border-right-color:#5e4329}'+'.stbar .fk.l::before{right:-6px;border-left-color:#5e4329}'+'#tl [data-to],.beats>*{transition:translate .2s}#tl [data-to].stcur,.beats>.stcur{translate:0 -5px}'+'@keyframes stpk{0%,100%{opacity:1}50%{opacity:.25}}'
++'.stbar .fk{position:absolute;top:7px;z-index:2;padding:1.2px 5px;border:1.2px solid #5e4329;border-radius:7px;background:#fffaf0;color:#5e4329;font:700 6px/1.2 var(--display,"Zen Maru Gothic",sans-serif);white-space:nowrap;pointer-events:none}'+'.stbar .fk::before{content:"";position:absolute;top:50%;margin-top:-3.6px;border:3.6px solid transparent}'+'.stbar .fk.r::before{left:-7.2px;border-right-color:#5e4329}'+'.stbar .fk.l::before{right:-7.2px;border-left-color:#5e4329}'+'#tl [data-to],.beats>*{transition:scale .2s}#tl [data-to].stcur,.beats>.stcur{scale:1.05;z-index:2}.beats.stsc{padding-top:22px;padding-bottom:18px;padding-left:10px;padding-right:10px}.stbar:not(.drag) .ar,.stbar:not(.drag) .fk{transition:left .25s}'+'@keyframes stpk{0%,100%{opacity:1}50%{opacity:.25}}'
 +'@media(prefers-reduced-motion:reduce){.stpk{animation:none}}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
-var ARR='<svg class="ar" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2 L20 14 L14.5 14 L14.5 20 L7.5 20 L7.5 14 L2 14 Z" fill="#ff8a3d" stroke="#5e4329" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+var ARR='<svg class="ar" viewBox="0 0 22 22" width="26" height="26" aria-hidden="true"><path d="M11 2 L20 14 L14.5 14 L14.5 20 L7.5 20 L7.5 14 L2 14 Z" fill="#ff8a3d" stroke="#5e4329" stroke-width="1.5" stroke-linejoin="round"/></svg>';
 function bg(el){var q=[el],n=0;while(q.length&&n<40){var e=q.shift();n++;var c=getComputedStyle(e).backgroundColor;if(c&&c!='transparent'&&!/rgba\([^)]*,\s*0\)$/.test(c))return c;for(var k=0;k<e.children.length;k++)q.push(e.children[k]);}return ''}
 function sts(){return [].slice.call(document.querySelectorAll('#tl [data-to]')).filter(function(e){return e.getClientRects().length>0})}
 /* 駅の x（バーの左はしから）。駅が左から右へならぶ図ならその位置、ならばない図（地図など）は等間隔 */
@@ -1898,13 +1898,17 @@ function pink(card,b,on){
     d.style.left=(r.left-C.left-m)+'px';d.style.top=(r.top-C.top-m)+'px';d.style.width=(ww+2*m)+'px';d.style.height=(hh+2*m)+'px';if(r.width<10)d.style.borderRadius='50%';card.appendChild(d)});
 }
 function near(bar){var t=document.querySelector('#tl');if(!t)return;var mx=0;t.querySelectorAll('*').forEach(function(e){if(e.closest('svg')&&e.tagName.toLowerCase()!='svg')return;var r=e.getBoundingClientRect();if(r.height&&r.bottom>mx)mx=r.bottom});if(!mx)return;var cur=parseFloat(bar.style.marginTop||'-8')||0,top=bar.getBoundingClientRect().top;bar.style.marginTop=Math.round(cur+(mx-2-top))+'px'}
+function SS(b,i){var c=b.children[i],c0=b.children[0];if(!c||!c0)return 0;return Math.max(0,Math.min(b.scrollWidth-b.clientWidth,c.offsetLeft-c0.offsetLeft))}
+function p2s(b,p){var n=b.children.length;if(n<2)return 0;var f=p*(n-1),i=Math.min(n-2,Math.floor(f));return SS(b,i)+(SS(b,i+1)-SS(b,i))*(f-i)}
+function s2p(b,s){var n=b.children.length;if(n<2)return 0;for(var i=0;i<n-1;i++){var a=SS(b,i),c=SS(b,i+1);if(c>a&&s<=c+.5)return (i+Math.max(0,(s-a)/(c-a)))/(n-1)}return 1}
 function upd(b,bar){
   var card=bar.parentNode,over=b.scrollWidth-b.clientWidth>8;
-  bar.classList.toggle('on',over);if(over)near(bar);if(!over){setCur(b,-1);pink(card,b,false);return}
-  var mx0=b.scrollWidth-b.clientWidth,p0=mx0?Math.min(1,Math.max(0,b.scrollLeft/mx0)):0,n0=b.children.length||6;setCur(b,Math.round(p0*(n0-1)));pink(card,b,over);
-  var max=b.scrollWidth-b.clientWidth,p=max?Math.min(1,Math.max(0,b.scrollLeft/max)):0;
-  var n=b.children.length||6,xs=sx(bar,n);
-  var ax=p2x(xs,p)-AW/2;bar.querySelector('.ar').style.left=ax+'px';var fk=bar.querySelector('.fk');if(fk){var fw=fk.offsetWidth,rt=ax+AW+6+fw<=bar.clientWidth;fk.className='fk '+(rt?'r':'l');fk.style.left=(rt?ax+AW+6:ax-6-fw)+'px'}
+  bar.classList.toggle('on',over);b.classList.toggle('stsc',over);if(over)near(bar);if(!over){setCur(b,-1);pink(card,b,false);return}
+  var n=b.children.length||6,p=bar.__p;
+  if(p==null||Math.abs(p2s(b,p)-b.scrollLeft)>2)p=bar.__p=s2p(b,b.scrollLeft);
+  setCur(b,Math.round(p*(n-1)));pink(card,b,over);
+  var xs=sx(bar,n);
+  var ax=p2x(xs,p)-AW/2;bar.querySelector('.ar').style.left=ax+'px';var fk=bar.querySelector('.fk');if(fk){var fw=fk.offsetWidth,rt=ax+AW+6+fw<=bar.clientWidth;var cn='fk '+(rt?'r':'l');if(fk.className!=cn)fk.className=cn;fk.style.left=(rt?ax+AW+6:ax-6-fw)+'px'}
   var ds=bar.querySelectorAll('.dt');for(var i=0;i<ds.length;i++){ds[i].style.left=xs[i]+'px';if(!ds[i].__c&&b.children[i]){var c=bg(b.children[i]);if(c){ds[i].style.background=c;ds[i].__c=1}}}
   var cur=b.children[Math.min(n-1,Math.round(p*(n-1)))],col=cur?bg(cur):'';if(col)bar.querySelector('.ar path').setAttribute('fill',col);
 }
@@ -1916,10 +1920,10 @@ function hook(b){
   var n=b.children.length||6,h='<div class="ln"></div>';for(var i=0;i<n;i++)h+='<i class="dt"></i>';
   bar.innerHTML=h+ARR+'<span class="fk r">矢印をうごかしてね</span>';card.appendChild(bar);
   var drag=0,off=AW/2;
-  function go(x){var R=bar.getBoundingClientRect(),xs=sx(bar,b.children.length||6),p=x2p(xs,x-R.left-off+AW/2);b.scrollLeft=p*(b.scrollWidth-b.clientWidth);upd(b,bar)}
+  function go(x){var R=bar.getBoundingClientRect(),xs=sx(bar,b.children.length||6),p=x2p(xs,x-R.left-off+AW/2);bar.__p=p;b.scrollLeft=p2s(b,p);upd(b,bar)}
   bar.addEventListener('pointerdown',function(e){var a=bar.querySelector('.ar').getBoundingClientRect();off=(e.clientX>=a.left&&e.clientX<=a.right)?e.clientX-a.left:AW/2;drag=1;bar.classList.add('drag');try{bar.setPointerCapture(e.pointerId)}catch(_){}go(e.clientX);e.preventDefault()});
   bar.addEventListener('pointermove',function(e){if(drag)go(e.clientX)});
-  function up(){drag=0;bar.classList.remove('drag')}
+  function up(){if(!drag)return;drag=0;bar.classList.remove('drag');var n=b.children.length||6,p=Math.round((bar.__p||0)*(n-1))/(n-1);bar.__p=p;b.scrollTo({left:p2s(b,p),behavior:'smooth'});upd(b,bar)}
   bar.addEventListener('pointerup',up);bar.addEventListener('pointercancel',up);
   if(!b.__sbs){b.__sbs=1;var f=function(){var bb=document.querySelector('.card.tlw .stbar');if(bb)upd(b,bb)};b.addEventListener('scroll',f,{passive:true});if(window.ResizeObserver)new ResizeObserver(f).observe(b)}
   upd(b,bar);setTimeout(function(){upd(b,bar)},400);setTimeout(function(){card.__pk=null;upd(b,bar)},1500);
