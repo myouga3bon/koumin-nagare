@@ -1888,6 +1888,7 @@ function x2p(xs,x){var n=xs.length;if(x<=xs[0])return 0;if(x>=xs[n-1])return 1;f
 function setCur(b,i){var es=sts();[].forEach.call(document.querySelectorAll('.stcur'),function(e){e.classList.remove('stcur')});if(i<0)return;if(es[i])es[i].classList.add('stcur');if(b.children[i])b.children[i].classList.add('stcur')}
 function pink(card,b,on){
   var old=card.querySelectorAll('.stpk');
+  on=false; /* みや 2026-12-22：ピンクの囲みはなし */
   if(!on){for(var o=0;o<old.length;o++)old[o].remove();return}
   var L=b.getBoundingClientRect(),C=card.getBoundingClientRect(),es=sts(),vis=[];
   for(var i=0;i<b.children.length;i++){var r=b.children[i].getBoundingClientRect(),w=Math.min(r.right,L.right)-Math.max(r.left,L.left);if(r.width&&w/r.width>=.6)vis.push(i)}
