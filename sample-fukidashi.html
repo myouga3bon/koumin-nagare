@@ -1864,19 +1864,19 @@ inject();const chs=$('#chs');if(chs)new MutationObserver(()=>{stop();inject()}).
    上向きの矢印を左右に動かすとまとめボックスが動き、矢印は今いる駅の色になる。見えている箱の駅は、図の上で薄いピンクの囲みが点滅する。4教科共通（みや 2026-12-22 案4）。 */
 (function(){
 if(window.__STBAR)return;window.__STBAR=1;
-var AW=26;
+var AW=31;
 var css='.card.tlw{position:relative}'
-+'.stbar{display:none;position:relative;margin:-8px 6px 2px;height:28px;user-select:none;-webkit-user-select:none;touch-action:none;cursor:pointer}'
++'.stbar{display:none;position:relative;margin:-8px 6px 2px;height:33px;user-select:none;-webkit-user-select:none;touch-action:none;cursor:pointer}'
 +'.stbar.on{display:block}'
-+'.stbar .ln{position:absolute;left:0;right:0;top:21px;height:2px;border-radius:1px;background:rgba(94,67,41,.35)}'
-+'.stbar .ar{position:absolute;top:0;left:0;width:'+AW+'px;height:26px;z-index:2;transition:transform .1s}'
++'.stbar .ln{position:absolute;left:0;right:0;top:26px;height:2px;border-radius:1px;background:rgba(94,67,41,.35)}'
++'.stbar .ar{position:absolute;top:0;left:0;width:'+AW+'px;height:31px;z-index:2;transition:transform .1s}'
 +'.stbar.drag .ar{transform:scale(1.12)}'
-+'.stbar .dt{position:absolute;top:18px;width:8px;height:8px;margin-left:-4px;border-radius:50%;border:1.2px solid #5e4329;box-sizing:border-box;background:#fff}'
++'.stbar .dt{position:absolute;top:23px;width:8px;height:8px;margin-left:-4px;border-radius:50%;border:1.2px solid #5e4329;box-sizing:border-box;background:#fff}'
 +'.stpk{position:absolute;pointer-events:none;border:1.25px solid #f6a5b8;background:rgba(246,165,184,.16);border-radius:12px;box-sizing:border-box;z-index:3;animation:stpk 1.2s ease-in-out infinite}'
-+'.stbar .fk{position:absolute;top:28px;z-index:2;padding:2.4px 8px;border-radius:10px;background:#fde0e8;color:#5e4329;font:700 9.6px/1.2 var(--display,"Zen Maru Gothic",sans-serif);white-space:nowrap;pointer-events:none}'+'.stbar.on{margin-bottom:26px}'+'#tl [data-to],.beats>*{transition:scale .2s}#tl [data-to].stcur,.beats>.stcur{scale:1.05;z-index:2;outline:2px solid #f7bccb;outline-offset:2px}.beats>*{transform-origin:50% 0}.beats.stsc{padding-top:20px!important;padding-bottom:16px!important;padding-left:9px!important;padding-right:9px!important}.stbar:not(.drag) .ar,.stbar:not(.drag) .fk{transition:left .25s}'+'.beats::-webkit-scrollbar{height:7px}.beats::-webkit-scrollbar-track{background:transparent}.beats::-webkit-scrollbar-thumb{background:#e3e3e3;border-radius:4px}.beats::-webkit-scrollbar-button{display:none;width:0;height:0}@supports not selector(::-webkit-scrollbar){.beats{scrollbar-width:thin;scrollbar-color:#e3e3e3 transparent}}'+'h3 .hpic,h2 .hpic{width:1.45em;height:1.45em;vertical-align:-.36em;margin:0 .1em 0 -.2em;flex:none}'+'@keyframes stpk{0%,100%{opacity:1}50%{opacity:.25}}'
++'.stbar .fk{position:absolute;top:33px;z-index:2;padding:2.4px 8px;border-radius:10px;background:#fde0e8;color:#5e4329;font:700 9.6px/1.2 var(--display,"Zen Maru Gothic",sans-serif);white-space:nowrap;pointer-events:none}'+'.stbar.on{margin-bottom:26px}'+'#tl [data-to],.beats>*{transition:scale .2s}#tl [data-to].stcur,.beats>.stcur{scale:1.05;z-index:2}.beats>*{transform-origin:50% 0}.beats.stsc{padding-top:20px!important;padding-bottom:16px!important;padding-left:9px!important;padding-right:9px!important}.stbar:not(.drag) .ar,.stbar:not(.drag) .fk{transition:left .25s}'+'.beats::-webkit-scrollbar{height:7px}.beats::-webkit-scrollbar-track{background:transparent}.beats::-webkit-scrollbar-thumb{background:#e3e3e3;border-radius:4px}.beats::-webkit-scrollbar-button{display:none;width:0;height:0}@supports not selector(::-webkit-scrollbar){.beats{scrollbar-width:thin;scrollbar-color:#e3e3e3 transparent}}'+'h3 .hpic,h2 .hpic{width:1.45em;height:1.45em;vertical-align:-.36em;margin:0 .1em 0 -.2em;flex:none}'+'@keyframes stpk{0%,100%{opacity:1}50%{opacity:.25}}'
 +'@media(prefers-reduced-motion:reduce){.stpk{animation:none}}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
-var ARR='<svg class="ar" viewBox="0 0 22 22" width="26" height="26" aria-hidden="true"><path d="M11 2 L20 14 L14.5 14 L14.5 20 L7.5 20 L7.5 14 L2 14 Z" fill="#ff8a3d" stroke="#5e4329" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+var ARR='<svg class="ar" viewBox="0 0 22 22" width="31" height="31" aria-hidden="true"><path d="M11 2 L20 14 L14.5 14 L14.5 20 L7.5 20 L7.5 14 L2 14 Z" fill="#ff8a3d" stroke="#5e4329" stroke-width="1.5" stroke-linejoin="round"/></svg>';
 function bg(el){var q=[el],n=0;while(q.length&&n<40){var e=q.shift();n++;var c=getComputedStyle(e).backgroundColor;if(c&&c!='transparent'&&!/rgba\([^)]*,\s*0\)$/.test(c))return c;for(var k=0;k<e.children.length;k++)q.push(e.children[k]);}return ''}
 function sts(){return [].slice.call(document.querySelectorAll('#tl [data-to]')).filter(function(e){return e.getClientRects().length>0})}
 /* 駅の x（バーの左はしから）。駅が左から右へならぶ図ならその位置、ならばない図（地図など）は等間隔 */
@@ -1930,9 +1930,11 @@ function hook(b){
 }
 /* ストリーム1～6の見出しの左に、大ストリーム図の駅の絵（ピクトグラム）を小さく（みや 2026-12-22） */
 function picto(){document.querySelectorAll('#tl [data-to]').forEach(function(st){var id=st.getAttribute('data-to'),sec=id&&document.getElementById(id),h=sec&&sec.querySelector('h3,h2'),ic=st.querySelector('svg.ic');if(!h||!ic)return;var old=h.querySelector('.hpic');if(old&&old.__src===ic)return;if(old)old.remove();var c=ic.cloneNode(true);c.setAttribute('class','hpic');c.__src=ic;h.insertBefore(c,h.firstChild)})}
-function scan(){var b=document.querySelector('.beats');if(!b)return;picto();hook(b);var bb=document.querySelector('.card.tlw .stbar');if(bb){bb.parentNode.__pk=null;upd(b,bb)}}
+/* まとめボックスの見出しが箱からはみ出すときは、2行に折り返し、それでもはみ出すときは文字を小さくする（みや 2026-12-22） */
+function fit(){document.querySelectorAll('.beats>* strong, .beats>* b').forEach(function(e){e.style.fontSize='';e.style.wordBreak='';if(e.tagName=='STRONG'&&e.scrollWidth>e.clientWidth*1.15)e.style.wordBreak='normal';var box=e.parentElement;if(!box)return;var cs=getComputedStyle(e),fs=parseFloat(cs.fontSize),k=0;var R=function(){var p=e.closest('.beats>*'),r=p.getBoundingClientRect(),pc=getComputedStyle(p);return r.right-parseFloat(pc.borderRightWidth)-parseFloat(pc.paddingRight)+1};while(k<12&&(e.scrollWidth>e.clientWidth+1||e.getBoundingClientRect().right>R())&&fs>10){fs-=.5;e.style.fontSize=fs+'px';k++}})}
+function scan(){var b=document.querySelector('.beats');if(!b)return;fit();picto();hook(b);var bb=document.querySelector('.card.tlw .stbar');if(bb){bb.parentNode.__pk=null;upd(b,bb)}}
 var t=0;new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var a=ms[i].addedNodes;for(var j=0;j<a.length;j++){var c=a[j].className;if(typeof c!='string'||c.indexOf('stpk')<0){clearTimeout(t);t=setTimeout(scan,60);return}}}}).observe(document.body,{childList:true,subtree:true});
-window.addEventListener('resize',function(){var b=document.querySelector('.beats'),bb=document.querySelector('.card.tlw .stbar');if(b&&bb){bb.parentNode.__pk=null;upd(b,bb)}});
+window.addEventListener('resize',function(){fit();var b=document.querySelector('.beats'),bb=document.querySelector('.card.tlw .stbar');if(b&&bb){bb.parentNode.__pk=null;upd(b,bb)}});
 scan();
 })();
 </script>
