@@ -422,6 +422,18 @@ body.mapmode #links{display:none}
 @media(max-width:600px){.pn{gap:5px}.pn a.pv,.pn a.nx{font-size:13px;padding:6px 10px}.pn .topb{font-size:12px;padding:4px 8px}}
 .pn{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.pn a{white-space:nowrap}.pn .pv,.pn .nx{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:600px){.pn a.pv,.pn a.nx{font-size:12px;padding:6px 8px}.pn .topb{font-size:11.5px;padding:4px 7px}}
+
+/* 全体マップを見やすく（2026-12-28 みや）：左は「単元名／マスプリ㉔左」の2段、駅の間を縮めて左に寄せる */
+#wmL .wsec{margin:4px 0 7px;padding-left:9px}
+#wmL .wsh{font-size:13.5px;padding:1px 11px;margin:0}
+#wmL .wq{grid-template-columns:max-content auto;justify-content:start;gap:4px}
+#wmL .wqn{width:116px;font-size:12.5px;line-height:1.25;letter-spacing:-.02em}
+#wmL .wqm{font-weight:900;font-size:14.5px;line-height:1.3;color:#8a5a1e;white-space:nowrap;letter-spacing:-.03em}
+#wmL .wqt{padding:2px 0 1px}
+#wmL .wqt .ws{width:84px}
+#wmL .wk{white-space:nowrap;padding:1px 4px;letter-spacing:-.03em}
+#wmL .wqt .wqline{left:42px;top:23px;width:420px}
+@media(max-width:700px){#wmL .wq{grid-template-columns:minmax(0,1fr)}#wmL .wqn{width:auto;display:flex;align-items:baseline;gap:8px;font-size:13px}}
 .fh .qzs{margin-left:8px;font:700 13px "Zen Maru Gothic",sans-serif;color:#fff;background:#ff6a2b;border:2px solid #5e4329;border-radius:999px;padding:2px 12px;cursor:pointer;vertical-align:middle;box-shadow:0 2px 0 #5e4329}
 .fh .qzs:active{transform:translateY(2px);box-shadow:none}
 .fl.qzbox{box-shadow:0 0 0 3px #ff6a2b,0 3px 0 #5e4329}
@@ -1660,9 +1672,9 @@ document.fonts&&document.fonts.ready.then(drawLinks);
   rows.forEach((r,ri)=>{const last=ri===rows.length-1;h+=`<div class="w3r ${ri%2?'rv':''} ${last?'':'u'}" style="--uc:${r[r.length-1].lc}">`+r.map((o,j)=>chip(o,'sg'+((ri===0&&j===0)?' f0':'')+((last&&j===r.length-1)?' f1':''),o.sign,o.lc)).join('')+'</div>'});
   return `<div class="w3" style="--n:${N}">${h}</div>`};
  const flat=(ks,lc,sign)=>{const o=ks.flatMap(items).map(x=>({...x,lc}));if(sign&&o[0])o[0].sign=sign;return o};
- const U=id=>{const e=ERAS.find(q=>q.id===id);return [`${e.name}<small class="wqm">${e.mpTag}</small>`,[id+':0-5']]};
+ const U=id=>{const e=ERAS.find(q=>q.id===id);return [`${e.name}<small class="wqm">マスプリ${e.mpTag.replace('㉕左','㉕')}</small>`,[id+':0-5']]};
  const T2={root:T.root,g:[['生活を守る',['kenpo','jinken'].map(U)],['社会を運営する',['seiji','sanken','chiho'].map(U)],['生活を豊かにする',['keizai','kinyu','zaisei'].map(U)],['世界とつながる',['chikyu'].map(U)]]};
- const P1=T=>`<div class="wsec" style="--gc:${RC}"><p class="wsh">${T.root[0]}</p>${row('現代社会<small class="wqm">㉓</small>',T.root[1],RC)}</div>`+T.g.map(([g,lf],k)=>`<div class="wsec" style="--gc:${GC[k]}"><p class="wsh">${g}</p>${lf.map(([n,ks])=>row(n,ks,GC[k])).join('')}</div>`).join('');
+ const P1=T=>`<div class="wsec" style="--gc:${RC}"><p class="wsh">${T.root[0]}</p>${row('現代社会<small class="wqm">マスプリ㉓</small>',T.root[1],RC)}</div>`+T.g.map(([g,lf],k)=>`<div class="wsec" style="--gc:${GC[k]}"><p class="wsh">${g}</p>${lf.map(([n,ks])=>row(n,ks,GC[k])).join('')}</div>`).join('');
  const PAT={
   6:()=>P1(T2),7:()=>{DF=1;const h=`<p class="wdl"><span class="wdb"></span>赤いわく＝現行とマスプリ優先で、入る線がちがうキーワード（${MV.size}こ）</p><div class="wcmp"><div><p class="wct">現行（意味のまとまり）</p>${P1(T)}</div><div><p class="wct">マスプリ優先（㉓→㉚）</p>${P1(T2)}</div></div>`;DF=0;return h},
   1:()=>`<div class="wsec" style="--gc:${RC}"><p class="wsh">${T.root[0]}</p>${row('現代社会',T.root[1],RC)}</div>`+T.g.map(([g,lf],k)=>`<div class="wsec" style="--gc:${GC[k]}"><p class="wsh">${g}</p>${lf.map(([n,ks])=>row(n,ks,GC[k])).join('')}</div>`).join(''),
